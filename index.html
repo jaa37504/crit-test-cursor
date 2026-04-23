@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="header-title-row">
+        <svg class="clock-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.25"></circle>
+          <line x1="12" y1="7.5" x2="12" y2="12"></line>
+          <line x1="12" y1="12" x2="15.5" y2="14"></line>
+        </svg>
+        <h1>Student Task Manager</h1>
+      </div>
+      <p>Track your time estimates and improve your planning skills</p>
+    </header>
+
+    <section class="layout-row">
+      <div class="left-column">
+        <section class="panel task-form-panel">
+          <h2>Add New Task</h2>
+          <form id="task-form">
+            <label class="field">
+              <span>Task</span>
+              <input id="task-name" type="text" maxlength="120" placeholder="What do you need to do?" required>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Category</span>
+                <select id="task-category">
+                  <option value="classes">Classes</option>
+                  <option value="social">Social</option>
+                  <option value="work">Work</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Priority</span>
+                <select id="task-priority">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span id="time-label">Estimated Time: 30 min</span>
+              <input id="task-time" type="range" min="15" max="240" step="15" value="30">
+            </label>
+            <div class="range-labels" aria-hidden="true">
+              <span>15 min</span>
+              <span>4 hrs</span>
+            </div>
+
+            <button class="primary-btn" type="submit">
+              <span class="plus" aria-hidden="true">+</span>
+              Add Task
+            </button>
+            <p id="form-error" class="form-error" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel workload-panel">
+          <h3>Pending Workload</h3>
+          <p id="pending-time" class="workload-value">0h 0m</p>
+          <p id="pending-count" class="workload-meta">0 tasks remaining</p>
+        </section>
+      </div>
+
+      <section class="panel insights-panel">
+        <h2>Your Insights</h2>
+        <p id="insight-text">Complete some tasks to see your estimation accuracy!</p>
+      </section>
+    </section>
+
+    <nav class="filters" aria-label="Task category filters">
+      <button class="filter-btn active" type="button" data-filter="all">All Tasks</button>
+      <button class="filter-btn" type="button" data-filter="classes">Classes</button>
+      <button class="filter-btn" type="button" data-filter="social">Social</button>
+      <button class="filter-btn" type="button" data-filter="work">Work</button>
+    </nav>
+
+    <section class="task-list" id="task-list"></section>
+    <p id="empty-state" class="empty-state">No tasks yet. Add one to get started!</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
